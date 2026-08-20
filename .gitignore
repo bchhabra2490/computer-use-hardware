@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+mqtt.log
+middleware/mqtt.log
+hardware-code/**/secrets.h
+*.ino.bak
+pi/ping-node/node_modules/

@@ -1,0 +1,18 @@
+[Unit]
+Description=MQTT ping/pong probe for the hardware broker
+After=network-online.target mosquitto.service
+Wants=network-online.target mosquitto.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pi/hardware-mqtt/ping-node
+ExecStart=/usr/bin/node /home/pi/hardware-mqtt/ping-node/index.js
+Restart=always
+RestartSec=2
+Environment=MQTT_HOST=127.0.0.1
+Environment=MQTT_PORT=1883
+User=pi
+Group=pi
+
+[Install]
+WantedBy=multi-user.target

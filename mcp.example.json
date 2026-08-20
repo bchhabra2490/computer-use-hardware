@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "hardware": {
+      "command": "/Users/b-eq/Desktop/projects/computer-use-hardware/middleware/.venv/bin/python",
+      "args": [
+        "/Users/b-eq/Desktop/projects/computer-use-hardware/middleware/server.py"
+      ],
+      "env": {
+        "MQTT_HOST": "192.168.1.69",
+        "MQTT_PORT": "1883"
+      }
+    }
+  }
+}

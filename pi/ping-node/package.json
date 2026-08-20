@@ -1,0 +1,14 @@
+{
+  "name": "hardware-mqtt-ping",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MQTT ping/pong probe to check the Pi broker is up and reachable",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "ping": "node ping.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.4"
+  }
+}
