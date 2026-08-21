@@ -13,7 +13,7 @@
 
 #define RELAY_PIN 26
 #define STATUS_LED_PIN 2
-#define RELAY_ACTIVE_LOW 1
+#define RELAY_ACTIVE_LOW 0
 
 // ESP32-S3-DevKitC-1 N16R8 WS2812 is usually GPIO 48 (some boards use 38).
 #define RGB_LED_PIN 48

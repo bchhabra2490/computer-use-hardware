@@ -77,9 +77,6 @@
 #ifndef NTP_SERVER
 #define NTP_SERVER "pool.ntp.org"
 #endif
-#ifndef BLUE_LED_HUNT
-#define BLUE_LED_HUNT 0
-#endif
 
 #define COMP_KIND_RELAY 0
 #define COMP_KIND_RGB 1
@@ -231,42 +228,6 @@ bool nodeAddRgb(const char* id, int pin) {
   return true;
 }
 
-static void driveBlueLeds(bool on) {
-#if BLUE_LED_HUNT
-  // GPIO 2 is often active-low. Other pins are driven high so a user LED
-  // on 4/5/13/18-23/25-27 still lights. UART TX/RX LEDs cannot be held on.
-  static const int kLowOn[] = {2};
-  static const int kHighOn[] = {4, 5, 13, 18, 19, 21, 22, 23, 25, 26, 27};
-  for (int pin : kLowOn) {
-    pinMode(pin, OUTPUT);
-    digitalWrite(pin, on ? LOW : HIGH);
-  }
-  for (int pin : kHighOn) {
-    pinMode(pin, OUTPUT);
-    digitalWrite(pin, on ? HIGH : LOW);
-  }
-#else
-  (void)on;
-#endif
-}
-
-static void huntBlueLed() {
-#if BLUE_LED_HUNT
-  static const int kPins[] = {2, 4, 5, 13, 18, 19, 21, 22, 23, 25, 26, 27};
-  Serial.println("LED hunt: one GPIO at a time, 0.5s HIGH then 0.5s LOW");
-  for (int pin : kPins) {
-    pinMode(pin, OUTPUT);
-    Serial.printf("LED hunt GPIO %d HIGH\n", pin);
-    digitalWrite(pin, HIGH);
-    delay(500);
-    Serial.printf("LED hunt GPIO %d LOW\n", pin);
-    digitalWrite(pin, LOW);
-    delay(500);
-  }
-  Serial.println("LED hunt done");
-#endif
-}
-
 static void applyOutput(HardwareComponent& component, bool on) {
   component.on = on;
   if (component.kind == COMP_KIND_RGB) {
@@ -286,7 +247,6 @@ static void applyOutput(HardwareComponent& component, bool on) {
     pinMode(component.ledPin, OUTPUT);
     digitalWrite(component.ledPin, on ? HIGH : LOW);
   }
-  driveBlueLeds(on);
 }
 
 static void latchOutputs() {
@@ -619,8 +579,7 @@ void hardwareSetup() {
 
   Serial.begin(115200);
   delay(1500);
-  Serial.printf("\nESP32 node=%s components=%d\n", NODE_ID, componentCount);
-  huntBlueLed();
+  Serial.printf("\nESP32 node=%s components=%d lamp_pin=%d\n", NODE_ID, componentCount, RELAY_PIN);
 
   mqtt.setCallback(onMqttMessage);
   mqtt.setKeepAlive(20);
@@ -630,11 +589,6 @@ void hardwareSetup() {
   if (!connectWifi()) {
     startSetupPortal();
     return;
-  }
-  // WiFi init can release GPIO 2; drive the blue LED on until an off command.
-  HardwareComponent* lamp = findComponent("lamp");
-  if (lamp != nullptr) {
-    applyOutput(*lamp, true);
   }
   connectMqtt();
 }

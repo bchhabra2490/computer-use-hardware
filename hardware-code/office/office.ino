@@ -1,6 +1,5 @@
 #define NODE_ID "office"
 #define NODE_NAME "Office board"
-#define BLUE_LED_HUNT 1
 
 #if __has_include("secrets.h")
 #include "secrets.h"
@@ -9,7 +8,9 @@
 #include "hardware_node.h"
 
 void setup() {
-  nodeAddRelay("lamp", STATUS_LED_PIN, true, -1);
+  // External LED: GPIO 26 → 220–330Ω resistor → LED anode → LED cathode → GND.
+  // Active high: ON drives the pin HIGH.
+  nodeAddRelay("lamp", RELAY_PIN, false, -1);
   hardwareSetup();
 }
 
