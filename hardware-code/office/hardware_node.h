@@ -28,7 +28,7 @@
 #define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
 #endif
 #ifndef MQTT_BROKER
-#define MQTT_BROKER "192.168.1.69"
+#define MQTT_BROKER "192.168.1.68"
 #endif
 #ifndef MQTT_BROKER_FALLBACK
 #define MQTT_BROKER_FALLBACK "raspberrypi.local"

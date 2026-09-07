@@ -8,9 +8,8 @@
 #include "hardware_node.h"
 
 void setup() {
-  // External LED: GPIO 26 → 220–330Ω resistor → LED anode → LED cathode → GND.
-  // Active high: ON drives the pin HIGH.
-  nodeAddRelay("lamp", RELAY_PIN, false, -1);
+  // ESP32-S3 DevKit onboard WS2812 (usually GPIO 48). ON = blue, OFF = dark.
+  nodeAddRgb("lamp", RGB_LED_PIN);
   hardwareSetup();
 }
 

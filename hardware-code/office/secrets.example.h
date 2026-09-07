@@ -6,7 +6,7 @@
 #define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
 
 // Raspberry Pi LAN IP running Mosquitto (pi/setup.sh). Not 127.0.0.1, not the Mac.
-#define MQTT_BROKER "192.168.1.69"
+#define MQTT_BROKER "192.168.1.68"
 #define MQTT_PORT 1883
 #define MQTT_USER ""
 #define MQTT_PASSWORD ""
